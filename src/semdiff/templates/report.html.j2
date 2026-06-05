@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Semantic Diff Report</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+    >
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f3f6fb;
+        --panel: #ffffff;
+        --text: #15202b;
+        --muted: #5f6b7a;
+        --border: #d9e1ec;
+        --unchanged: #375a7f;
+        --renamed: #0c7c59;
+        --refactored: #7c5c0c;
+        --behavior: #b24c00;
+        --rewritten: #a61b1b;
+        --added: #1a7f37;
+        --removed: #8b0000;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top left, #fef6e4, #f3f6fb 45%);
+        color: var(--text);
+        font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      }
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      .hero,
+      details.file,
+      details.unit {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: 0 14px 36px rgba(21, 32, 43, 0.08);
+      }
+      .hero {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .hero h1 {
+        margin: 0 0 0.5rem;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      details.file {
+        margin-bottom: 1rem;
+        overflow: hidden;
+      }
+      details.file summary,
+      details.unit summary {
+        cursor: pointer;
+        list-style: none;
+      }
+      details.file summary {
+        padding: 1rem 1.25rem;
+        font-weight: 600;
+      }
+      .file-body {
+        padding: 0 1rem 1rem;
+      }
+      details.unit {
+        margin-top: 0.75rem;
+      }
+      details.unit summary {
+        padding: 1rem;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 0.2rem 0.7rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: white;
+      }
+      .UNCHANGED { background: var(--unchanged); }
+      .RENAMED { background: var(--renamed); }
+      .REFACTORED { background: var(--refactored); }
+      .BEHAVIOR_CHANGED { background: var(--behavior); }
+      .REWRITTEN { background: var(--rewritten); }
+      .ADDED { background: var(--added); }
+      .REMOVED { background: var(--removed); }
+      .unit-body {
+        padding: 0 1rem 1rem;
+      }
+      .summary {
+        color: var(--muted);
+        margin-bottom: 0.75rem;
+      }
+      .grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      }
+      .code-panel {
+        background: #f8fafc;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+      }
+      .code-panel header {
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+        border-bottom: 1px solid var(--border);
+      }
+      pre {
+        margin: 0;
+        padding: 1rem;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <h1>Semantic Diff Report</h1>
+        <div class="meta">
+          {{ result.ref1 }} ({{ result.sha1[:7] }}) → {{ result.ref2 }} ({{ result.sha2[:7] }})
+          · languages: {{ result.languages|join(", ") }}
+        </div>
+      </section>
+
+      {% for file_path, entries in grouped_by_file %}
+      <details class="file" open>
+        <summary>{{ file_path }} · {{ entries|length }} unit{{ "" if entries|length == 1 else "s" }}</summary>
+        <div class="file-body">
+          {% for entry in entries %}
+          <details class="unit">
+            <summary>
+              <span class="badge {{ entry.classification.value }}">{{ entry.classification.value }}</span>
+              <span>{{ entry.unit_name }}</span>
+              <span class="meta">similarity: {{ "%.2f"|format(entry.similarity) if entry.similarity is not none else "n/a" }}</span>
+            </summary>
+            <div class="unit-body">
+              {% if entry.summary %}
+              <div class="summary">{{ entry.summary }}</div>
+              {% endif %}
+              <div class="grid">
+                {% if entry.before %}
+                <section class="code-panel">
+                  <header>{{ result.ref1 }} · {{ entry.before.qualified_name }}</header>
+                  <pre><code class="language-{{ entry.before.language }}">{{ entry.before.source }}</code></pre>
+                </section>
+                {% endif %}
+                {% if entry.after %}
+                <section class="code-panel">
+                  <header>{{ result.ref2 }} · {{ entry.after.qualified_name }}</header>
+                  <pre><code class="language-{{ entry.after.language }}">{{ entry.after.source }}</code></pre>
+                </section>
+                {% endif %}
+              </div>
+            </div>
+          </details>
+          {% endfor %}
+        </div>
+      </details>
+      {% endfor %}
+    </main>
+  </body>
+</html>
