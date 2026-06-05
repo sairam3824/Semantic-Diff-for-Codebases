@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <rect width="1440" height="900" fill="#F3F6FB"/>
+  <rect x="80" y="80" width="1280" height="140" rx="24" fill="white" stroke="#D9E1EC"/>
+  <rect x="80" y="260" width="1280" height="220" rx="24" fill="white" stroke="#D9E1EC"/>
+  <rect x="80" y="520" width="620" height="300" rx="24" fill="white" stroke="#D9E1EC"/>
+  <rect x="740" y="520" width="620" height="300" rx="24" fill="white" stroke="#D9E1EC"/>
+  <text x="120" y="160" fill="#15202B" font-family="IBM Plex Sans, sans-serif" font-size="40" font-weight="700">Semantic Diff Report</text>
+  <text x="120" y="320" fill="#5F6B7A" font-family="IBM Plex Sans, sans-serif" font-size="28">Screenshot placeholder</text>
+  <text x="120" y="365" fill="#5F6B7A" font-family="IBM Plex Sans, sans-serif" font-size="24">Replace this with a generated HTML report screenshot.</text>
+</svg>

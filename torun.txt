@@ -1,0 +1,64 @@
+Semantic Diff for Codebases - Run Instructions
+==============================================
+
+Requirements
+------------
+1. Python 3.12 or newer
+2. Git
+3. Internet access for the first dependency/model install
+
+Setup
+-----
+Run these commands from the project root:
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .[dev]
+
+Check Installation
+------------------
+semdiff --help
+
+Run the CLI
+-----------
+Compare the current commit with origin/main:
+
+semdiff HEAD origin/main
+
+Compare the previous commit with the current commit:
+
+semdiff HEAD~1 HEAD
+
+Compare only Python and JavaScript files:
+
+semdiff main feature/refactor --lang py,js
+
+Create an HTML report:
+
+semdiff main feature/refactor --output html --report-path semdiff-report.html
+
+Create JSON output:
+
+semdiff main HEAD --output json
+
+Fail the command if behavior changes are found:
+
+semdiff HEAD origin/main --output cli --fail-on BEHAVIOR_CHANGED
+
+Install the pre-push hook:
+
+semdiff install-hook
+
+Optional AI Summaries
+---------------------
+Set this environment variable to enable behavior-change summaries:
+
+export ANTHROPIC_API_KEY=your_key_here
+
+Run Tests
+---------
+pytest
+
+License
+-------
+This project uses the MIT License. See LICENSE for the full license text.
